@@ -1,10 +1,11 @@
-GET Web Page
+**GET Web Page**
 Performs a HTTP GET on a given URL and executes the lambda function provided to the OnSuccess method. This example prints the content of the web page to the command line.
 
 `Http.Get("https://jthorne.co.uk/httplib").OnSuccess(result =>`
 `{`
-	`Console.Write(result);`
+   `Console.Write(result);`
 `}).Go();`
+
 Errors can be caught through using the OnFail method as show below:
 
 `Http.Get("https://jthorne.co.uk/httplib").OnSuccess(result =>`
@@ -14,13 +15,15 @@ Errors can be caught through using the OnFail method as show below:
 `{`
 `Console.Write(webexception.Message);`
 `}).Go();`
-POST Web Page
+
+**POST Web Page**
 Web page form data can be posted to a web service using the .Form method as shown below. From user requests, this method also supports posting of dictionaries.
 
 `Http.Post("https://jthorne.co.uk/httplib").Form(new { name = "James", username = "j6mes" }).Go();`
+
 Alternatively, a raw message (such as SOAP or JSON) can be posted using the .Body method.
 
-Upload File to Web Service
+**Upload File to Web Service**
 Multiple files from the local computer can be uploaded to the remote server through specifying a list of NamedFileStreams in the .Upload method.
 
 `Http.Post("https://jthorne.co.uk/httplib")`
@@ -45,7 +48,8 @@ And of course, fitting with the true flexibility of HttpLib, a progress monitor 
 				`{`
 					`Console.WriteLine(result);`
 				`}).Go();`
-Download file from Web Service
+
+**Download file from Web Service**
 Files can be downloaded directly to disk using the DownloadTo extension. An OnSuccess method can be added as a parameter here.
 
 If the server doesn’t reply with a content length header, the totalBytes value will be null meaning that you won’t be able to give a percentage of how much of the file has been downloaded.
@@ -62,7 +66,8 @@ If the server doesn’t reply with a content length header, the totalBytes value
 	`{`
 		`UpdateText("Download Complete");`
 	`}).Go();`
-DELETE Web Page
+
+**DELETE Web Page**
 Performs a HTTP DELETE on a given URL
 
 `Http.Delete("https://jthorne.co.uk/httplib").Go();`
